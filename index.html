@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>حساب الدخل والمصروف</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button id="darkModeBtn">🌙</button>
+
+<div class="app-container">
+
+  <!-- الصفحة الرئيسية -->
+  <div id="mainPage" class="page">
+
+    <div class="card">
+      <h2>إضافة عملية</h2>
+
+      <input id="amount" type="number" placeholder="المبلغ">
+
+      <select id="typeSelect">
+        <option value="">نوع العملية</option>
+        <option value="income">دخل</option>
+        <option value="expense">مصروف</option>
+      </select>
+
+      <select id="subTypeSelect" class="hidden"></select>
+      <select id="categorySelect" class="hidden"></select>
+
+      <input id="notes" placeholder="ملاحظات">
+
+      <button id="saveBtn">حفظ</button>
+      <button id="cancelEditBtn" class="hidden cancel-btn">إلغاء التعديل</button>
+    </div>
+
+    <div class="card">
+      <h2>التقارير</h2>
+      <input type="month" id="monthInput">
+      <button id="showReportBtn">عرض التقرير الشهري</button>
+      <button id="showOperationsBtn">عرض عمليات الشهر</button>
+    </div>
+
+  </div>
+
+  <!-- صفحة التقرير -->
+  <div id="reportPage" class="page hidden">
+    <button class="backBtn">⬅ رجوع</button>
+
+    <div class="card">
+      <h2>ملخص الشهر</h2>
+      <p>إجمالي الدخل: <span id="summaryIncome"></span></p>
+      <p>إجمالي المصروف: <span id="summaryExpense"></span></p>
+      <p>الصافي: <span id="summaryBalance"></span></p>
+
+      <canvas id="monthlyChart"></canvas>
+    </div>
+  </div>
+
+  <!-- صفحة العمليات -->
+  <div id="operationsPage" class="page hidden">
+    <button class="backBtn">⬅ رجوع</button>
+    <div id="operationsList"></div>
+  </div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

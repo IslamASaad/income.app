@@ -1,0 +1,139 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial;
+}
+
+body {
+  margin: 0;
+  background: #f2f4f8;
+  transition: 0.3s;
+}
+
+body.dark {
+  background: #0b1324;
+  color: #fff;
+}
+
+/* 🔥 الإطار الأساسي */
+.app-container {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 20px 15px 40px;
+}
+
+.page {
+  width: 100%;
+}
+
+.hidden {
+  display: none;
+}
+
+.card {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+body.dark .card {
+  background: #121b33;
+  box-shadow: none;
+}
+
+input, select, button {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 11px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+body.dark input,
+body.dark select {
+  background: #0e1730;
+  color: #fff;
+  border-color: #2a355f;
+}
+
+button {
+  background: #0d6efd;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* زر الدارك مود */
+#darkModeBtn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  width: auto;
+  padding: 8px 10px;
+  border-radius: 50%;
+}
+
+/* زر الرجوع */
+.backBtn {
+  width: auto;
+  margin-bottom: 12px;
+}
+
+/* العمليات */
+.operation {
+  background: #1a243d;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.operation.income {
+  border-right: 5px solid #00c853;
+}
+
+.operation.expense {
+  border-right: 5px solid #ff5252;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #222;
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 25px;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+}
+/* أزرار تعديل وحذف العمليات */
+.operation-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.operation-actions button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 14px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.edit-btn {
+  background: #1e90ff;
+}
+
+.delete-btn {
+  background: #ff4d4f;
+}
